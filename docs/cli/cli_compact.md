@@ -44,6 +44,7 @@ bluetooth list - List paired/connected Bluetooth devices (and optionally audio e
 bluetooth pair (id) - Pair a Bluetooth device.
 bluetooth set-default (id) - Set an audio endpoint as the default device for all roles.
 bluetooth unpair (id) - Remove (unpair) a Bluetooth device.
+commander (paths,left,right) - Midnight Commander–style dual-pane VFS browser (local, vfs://, ssh://, …).
 commands - List registered pm-image CLI commands for UI/custom-command pickers and scripts.
 compress (input,output,src,dst,...) - Compress images: MozJPEG re-encode or optimised PNG (+ libimagequant / zopfli)
 cp (paths,s,d,conflict,...) - Copy files or folders through the VFS queue (local, ssh://, ftp://, vfs://).
@@ -249,7 +250,7 @@ mkdir (paths,s,d) - Create folders through the VFS queue (local, ssh://, ftp://,
 mv (paths,s,d,conflict,...) - Move files or folders through the VFS queue (copy then delete source).
 node devices - List phones paired to this computer (what we grant them).
 node info (id) - Show one pair-device or dial-book peer. Peers also probe live grant and mounts.
-node ls (path,glob) - List shared mounts or a folder on a dial-book phone.
+node ls (path,glob,detail,limit,...) - List shared mounts or a folder on a dial-book phone.
 node peers - List dial-book phones this computer can pull shared folders from (vfs://).
 node revoke (id) - Revoke one paired phone.
 node serve (host,port,serve-api-key,lan-port,...) - Listen for paired phones. Mounts lan and vfs. Does not mount the agent.
@@ -293,6 +294,7 @@ schema gen (binary,dst) - Write one *-schema.json from a binary's --help. Runs t
 search action (input,log-level,mode,content,...) - Run a search-scoped action such as replace (implementation pending).
 search detail (log-level,adapter,path,selector,...) - Expand a search hit through the owning source adapter.
 search index (input,log-level,mode,content,...) - Index files for semantic search (cron-friendly).
+search library (root,device,role,query,...) - Search recordings, readings, and pictures or videos in a Tanit profile or media folder.
 search search (input,log-level,mode,content,...) - Search files with the unified search facade (exact first; semantic later).
 service ai-gateway-health (server-url) - GET /api/ai-gateway/health - gateway configured/alive state.
 service balance (server-url) - GET /api/ai-gateway/balance/me - purchased credits minus synced spend.
@@ -359,6 +361,7 @@ sound-trigger match (input,profile,builtin) - Match a PCM16 WAV against a traine
 sound-trigger test (profile,builtin,source,input) - Listen until Ctrl+C and print each found feature. Uses the system default mic and the...
 sound-trigger train (id,samples,ambient,out) - Train a bounded local DTW profile from PCM16 WAV takes.
 status (log-days) - Show Tanit credits and license status.
+sync (paths,s,d,conflict,...) - Copy a folder's contents into another, including a phone or desktop share (vfs://). Newer source...
 tags read (path,family) - Print tags from an image or its .xmp sidecar
 tags write (path,set,add,unset,...) - Set, add, or remove tags
 terminal - Open PowerShell (Tanit Terminal). Uses pwsh if present, otherwise Windows PowerShell.
@@ -369,6 +372,7 @@ test core file-handlers (scenario) - Windows file-association resolver (SHAssocE
 test core fs-guard (mode,path) - Run LLM filesystem guard policy against --path.
 test core id (kind,input) - Run UUID/id/group/permission cleanup helpers against --input.
 test core iterator (input,input-file,path,target-path,...) - Async JSON field iterator: jq path selection + pluggable transformer (upper/prefix/identity; llm...
+test core journal - Binary task journal: replay, torn tail, compaction, and a damaged record.
 test core kompress (onnx,vocab,input,input-file,...) - Run the Kompress ONNX text scorer over --input/--input-file: keep important words. Uses --onnx +...
 test core lan-grant - Pair file rules in process: pairing grants nothing, networks, revisions, revoke, rotation.
 test core lan-peer (file,op,id,name,...) - Local edit of a pair file, as the owning device's own screen makes it.
@@ -382,6 +386,7 @@ test core phone-peer (authority,name,url,pin) - Store or forget a phone in this 
 test core phone-post (url,pin,path) - POST JSON to a phone listener. Stdin is {bearer, body}. The pin is checked first.
 test core phone-vfs - Round trip against a paired phone: ls, get, cp; with write: mkdir, touch, rename, mv, rm.
 test core process-runner (scenario) - Captured process stdio: invalid UTF-8, a code point split across the read buffer, malformed...
+test core reconcile - Two-way planner: archive comparison, conflicts, pending deletes, and the delete cap.
 test core settings (path) - Settings path handles: config dir, settings.json, and stored-expression UTF-8.
 test core settings-mutate (op,key,value,guid) - Optimistic local + IPC mutate: --op set|merge|append-history.
 test core settings-owner (persist-delay-ms,timeout-ms,apply-key,apply-value,...) - Claim settings owner mutex, start cmd_ipc, print status; --hold blocks.

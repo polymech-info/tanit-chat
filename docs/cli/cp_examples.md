@@ -1,6 +1,10 @@
 ##### Examples
 
-`cp` and `copy` copy through the same queue as the file panel. The last path is the destination folder unless `--dst` is set. Quote globs and any URI that contains a space. A finished copy emits each destination path as a run artifact.
+`cp` and `copy` copy through the same queue as the file panel. The last path is the destination folder unless `--dst` is set. A folder source lands as a folder inside that destination. Quote globs and any URI that contains a space. A finished copy emits each destination path as a run artifact.
+
+The new file must match the source size. `--verify` also reads both files and compares every byte. A symlink or junction is not followed. Copying a folder into its own child fails. A leftover `name.part` is not reused.
+
+For a repeated copy of a folder's contents, with newer files winning, use `sync`.
 
 `${CWD}`, `${ENV:…}`, `${KNOWNFOLDER:Desktop}`, and `${SRC_NAME}` expand in `--src` and `--dst`.
 
@@ -49,7 +53,11 @@ tanit-cli cp "mtp://realme/Internal storage/DCIM/IMG.jpg" ./inbox
 tanit-cli cp shot.jpg "mtp://realme/Internal storage/DCIM"
 ```
 
-Copy a phone file to a local folder, then copy that folder to SSH, FTP, or VFS. One command cannot put the phone on one side and SSH, FTP, or VFS on the other.
+MTP cannot sit on one side of a copy while SSH, FTP, or VFS sits on the other. A `vfs://phone-…` file can. The bytes land in a temporary file, then the other side reads that file.
+
+```sh
+tanit-cli cp vfs://phone-0e404e231f39ff6c/pictures/a.jpg ssh://workshop/opt/incoming
+```
 
 **Phone shared folders (`vfs://phone-…`)** — dial-book peer from `node peers`. Discover mounts with `node ls`, then copy. Put include/exclude globs on flags, not in the URI (`vfs://…/*.jpg` is not expanded on the phone).
 
@@ -102,14 +110,14 @@ tanit-cli cp --overwrite --dst '${KNOWNFOLDER:Desktop}/phone-backup/dcim' vfs://
 tanit-cli cp --rename --dst '${KNOWNFOLDER:Desktop}/phone-backup/dcim' vfs://phone-0e404e231f39ff6c/dcim
 ```
 
-###### Interactive progress (`--ui`)
+###### Interactive progress + conflict dialogs (`--ui`)
 
-FTXUI TTY: batch + current-file gauges, speed, Esc / Ctrl+C cancel. Needs an interactive terminal. Plain `--ui` (default conflict `error`) opens Manual prompts. With an auto strategy (`--if-newer`, `--skip`, `--conflict reget`, …) the UI stays Auto — progress only, no mid-scan Manual park.
+FTXUI TTY: batch + current-file gauges, speed, Esc / Ctrl+C cancel, and Manual conflict dialogs (Overwrite / Skip / Rename / If newer / Append / Reget / …, plus Skip all / Retry on IO faults). Needs an interactive terminal. Arrow keys or `1`–`9`, then Enter. Seeded autos (`--if-newer`, `--skip`, `--conflict reget`, …) still apply for Exists without prompting; other issues still open the dialog.
 
 ```sh
+tanit-cli cp --ui --dst '${KNOWNFOLDER:Desktop}/phone-photos' vfs://phone-0e404e231f39ff6c/dcim/Camera --include "*.jpg"
 tanit-cli cp --ui --if-newer --dst '${KNOWNFOLDER:Desktop}/phone-backup/pictures' vfs://phone-0e404e231f39ff6c/pictures
 tanit-cli cp --ui --conflict reget --include "*.mp4" --dst '${KNOWNFOLDER:Desktop}/phone-videos' vfs://phone-0e404e231f39ff6c/dcim/Camera
-tanit-cli cp --ui --include "*.jpg" --dst '${KNOWNFOLDER:Desktop}/phone-photos' vfs://phone-0e404e231f39ff6c/dcim/Camera
 ```
 
 **Keep or drop names**
