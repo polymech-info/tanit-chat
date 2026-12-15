@@ -318,45 +318,45 @@ Worth knowing when learning the wiring and tree UIs:
 
 These come from the `commands.json` that was loaded when this page was generated (same file as Settings → Commands).
 
-### Schnappschüsse
+### Screenshots
 
 | Command | Shortcut | Scope |
 |:---|:---|:---|
-| Vollbildaufnahme | `F14` | Global |
+| Fullscreen Screenshot | `F14` | Global |
 
-### Ansicht
+### View
 
 | Command | Shortcut | Scope |
 |:---|:---|:---|
-| Suche | `Ctrl+F3` | Window |
+| Search | `Ctrl+F3` | Window |
 | Actions | `Shift+F10` | Window |
-| Vollbild | `Alt+F` | Window |
+| Fullscreen | `Alt+F` | Window |
 
-### Ton
+### Audio
 
 | Command | Shortcut | Scope |
 |:---|:---|:---|
-| Sprache zu Text | `Shift+F7` | Global |
+| Speech to Text | `Shift+F7` | Global |
 
-### Bildschirmaufnahme
+### Screen-Recorder
 
 | Command | Shortcut | Scope |
 |:---|:---|:---|
 | 1:1 | `Shift+F8` | Global |
 
-### Planer
+### Scheduler
 
 | Command | Shortcut | Scope |
 |:---|:---|:---|
-| Test | `Ctrl+Alt+F8` | Window |
+| test-screen | `Ctrl+Alt+F8` | Window |
 
-### Dateien
+### Files
 
 | Command | Shortcut | Scope |
 |:---|:---|:---|
-| Kop. | `F5` | Window |
+| Copy | `F5` | Window |
 | Edit | `F4` | Window |
-| Verschieb | `F6` | Window |
+| Move | `F6` | Window |
 | Delete | `F8` | Window |
-| Packen | `F13` | Window |
-| Hilfe | `F1` | Window |
+| Compress | `F13` | Window |
+| Online Help | `F1` | Window |

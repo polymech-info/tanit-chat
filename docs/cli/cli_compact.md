@@ -55,6 +55,7 @@ custom.command-70eabea6-957e6 (agent,--embed,${CURRENT_FILE},--prompt,...) - Tra
 custom.command-712fbd00-f9ac4 (--prompt,"render this as product shooting, white backgroun...",--json,${CURRENT_SELECTION}) - Render current selection as a product photo using white studio background
 custom.command-7201753fce13ac9f1c6b945856a73c94 (tts-scripted,--srt,${CURRENT_FILE},--dst,...) - Generate timed speech from the selected SRT, VTT, or JSON cues file and save a sibling 48 kHz...
 custom.command-7883566e75cb852699295a0cc2a574c5 (-y,-i,${CURRENT_FILE},-frames:v,...) - Extract the first video frame as a PNG beside the selected video using FFMPEG
+custom.command-app-voice - Open Voice App
 custom.command-e6032eb78cd02485b3bdb4674ef68d5e (--max-width,1024,--aspect,1:1,...) - Resize selected images to 1024 × 1024 squares
 custom.command-edit (${CURRENT_FILE}) - Edit
 custom.command-mpch9gdx-44982 (--src,${CURRENT_FILE},--prompt,"as technical illustration",...) - Create technical illustration for current selected images
@@ -163,6 +164,9 @@ daemon run - Run the foreground hotkey daemon (default action).
 daemon stop - Windows: stop the running daemon for this user session.
 daemon tray - Run the hotkey daemon with its own notification icon. Prefer `tray` to toggle services from...
 daemon unregister - Windows: remove the logon Run entry (requires elevation) and stop the session tray.
+drive start (l,target) - Spawn tanit-drive mount (detached)
+drive status - Running instance + helper path
+drive stop - Signal tanit-drive to unmount and exit
 duplicates (input,by,min-group,max-hamming,...) - Group duplicate / near-duplicate images offline (file size or perceptual fingerprint). Default...
 file.next - navigates to next file
 file.prev - navigates to previous file
@@ -249,6 +253,7 @@ meta gen (input,template,p,values,...) - Generate metadata from a template. Dry-
 mkdir (paths,s,d) - Create folders through the VFS queue (local, ssh://, ftp://, vfs://). Existing folders succeed.
 mv (paths,s,d,conflict,...) - Move files or folders through the VFS queue (copy then delete source).
 node devices - List phones paired to this computer (what we grant them).
+node doctor (id) - Compare the pair-row token with the dial book and probe the phone. Prints fingerprints, not...
 node info (id) - Show one pair-device or dial-book peer. Peers also probe live grant and mounts.
 node ls (path,glob,detail,limit,...) - List shared mounts or a folder on a dial-book phone.
 node peers - List dial-book phones this computer can pull shared folders from (vfs://).
@@ -304,6 +309,7 @@ service categories items (slug,limit,server-url) - GET /api/categories/{slug}/it
 service categories list (user-id,parent-slug,lang,server-url) - GET /api/categories - list categories (default: own categories only).
 service categories remove (ids,server-url) - DELETE /api/categories/{id} - remove one or more categories.
 service categories update (id,name,slug,description,...) - PATCH /api/categories/{id} - update category fields.
+service files copy (source,dest,mount,dest-mount,...) - POST /api/vfs/copy. Destination mount must be home. A shared mount can be the source.
 service files get (path,mount,download,download-as,...) - Alias for `files read`: GET /api/vfs/read/{mount}/{path}. Binary and large files require...
 service files list (path,mount,server-url) - GET /api/vfs/ls/{mount}/{path} - list files in a VFS directory.
 service files pull (path,mount,local-dir,pattern,...) - Stream-download VFS file(s) to a local directory (HTTP Range resume, retries). Skips files that...
