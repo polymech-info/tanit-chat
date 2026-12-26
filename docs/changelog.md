@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.9 - 22-16
+
+- Tanit Desktop: Audio Player (Auto Play, Selection & Nav) | Mesh - v4 (Security, Consent and Settings) | Video & Chat Server
+- Tanit Android: Mesh - v4 (WOL, Video Streaming & Remote Control)
+- Tanit Platform: LiteLLM Tuning | Web Apps
+
+## 1.1.8 - 22-12
+
+- Tanit Desktop: UI Launch & Performance
+- Tanit Android: Paired Peers / mDNS Rebound
+
 ## 1.1.7 - 21-12
 
 - Tanit Desktop: Computer Use | VFS | Signed Release
