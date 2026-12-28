@@ -2518,6 +2518,32 @@ tanit-cli llm agent -p 'foo' --logging-dir 'foo' --system-prompt 'foo' --planner
 
 For bulk JSON leaf transforms (jq selector + optional sibling `--target`), see **`llm agent each`** and `llm_agent_each_examples.md`.
 
+###### Serve
+
+`--serve` runs the OpenAI-compatible daemon on `http://127.0.0.1:8090`. `--serve-api-key` is the HTTP bearer for `/v1/*`. `--api-key` is the upstream provider credential.
+
+```sh
+tanit-cli llm agent --serve --serve-api-key test
+```
+
+The listen line prints `auth=on`. `TANIT_SERVE_API_KEY` sets the same bearer when the flag is omitted.
+
+```sh
+curl http://127.0.0.1:8090/health
+curl http://127.0.0.1:8090/v1/models
+```
+
+`GET /v1/models` lists saved chat presets. Use a preset `id` as `model`, for example `Tanit`.
+
+```sh
+curl http://127.0.0.1:8090/v1/chat/completions \
+  -H "Authorization: Bearer test" \
+  -H "Content-Type: application/json" \
+  -d "{\"model\":\"Tanit\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hi.\"}]}"
+```
+
+OpenAI SDK clients set `baseURL` to `http://127.0.0.1:8090/v1` and `apiKey` to the serve key. Cherry Studio uses an **OpenAI-API-compatible** provider with that same host, key, and a preset model id. Full HTTP surface: [llm_server.md](../api/llm_server.md).
+
 ###### GPT-Live
 
 `--live` starts a GPT-Live WebRTC call (`gpt-live-1.2`, or `tanit-live` on the Tanit proxy). `--realtime` stays the WebSocket voice session. `--prompt` is optional and seeds the call. The session runs until Ctrl+C, `--live-seconds`, or `--live-stop`.
@@ -3358,6 +3384,41 @@ tanit-cli installer chrome
 
 ```sh
 tanit-cli installer chrome --verify
+```
+
+---
+
+#### installer update
+
+Check a release backend for a newer zip/NSIS build, stage it, and optionally apply. Default backend is GitHub Releases. Store installs are refused. --force reinstalls the same version. --allow-downgrade installs an older release.
+
+Options:
+
+- `--check-only` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Probe the selected release backend. No download.
+- `--force` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Reinstall when the latest release is the same version.
+- `--allow-downgrade` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Treat an older published release as applicable. For testing and rollback.
+- `--stage-only` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Download and verify into the stage dir. Do not apply.
+- `--apply` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Apply a staged payload into --root.
+- `--restart` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Spawn a temp helper, wait for this process to exit, apply, relaunch.
+- `--asset` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - auto (default), zip, or setup.
+- `--backend` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - github (default), local, or vfs. --from infers local/vfs.
+- `--from` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Local zip/setup/dir/update.json, or a vfs:// / https:// manifest.
+- `--version` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Release version to check, stage, or apply. Default: latest.
+- `--stage` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Stage directory for --apply-staged.
+- `--wait-pid` (<span data-cli="meta"><span data-cli="type">INT</span></span>) - Helper: wait for this pid before apply.
+- `--dry` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Resolve versions and asset names only.
+- `--root` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Install/zip root. Default: parent of win-x64, or exe directory.
+
+**Example**
+
+```sh
+tanit-cli installer update
+```
+
+**Full example**
+
+```sh
+tanit-cli installer update --check-only --force --allow-downgrade --stage-only --apply --restart --asset 'auto' --backend 'foo' --from 'foo' --version 'foo' --stage 'foo' --wait-pid 0 --dry --root 'foo'
 ```
 
 ### Service
@@ -8718,6 +8779,28 @@ Binary task journal: replay, torn tail, compaction, and a damaged record.
 
 ```sh
 tanit-cli test core journal
+```
+
+---
+
+#### test core updater
+
+Updater contracts: versions, backends, local stage, hash, and directory swap.
+
+Options:
+
+- `--suite` (<span data-cli="meta"><span data-cli="default">default <span data-cli="value">all</span></span>, <span data-cli="tag" data-variant="enum">one of</span> <span data-cli="choices" data-variant="enum"><span data-cli="choice">all</span> <span data-cli="choice">versions</span> <span data-cli="choice">assets</span> <span data-cli="choice">backends</span> <span data-cli="choice">identity</span> <span data-cli="choice">local</span> <span data-cli="choice">stage</span> <span data-cli="choice">paths</span> <span data-cli="choice">reuse</span> <span data-cli="choice">swap</span> <span data-cli="choice">policy</span> <span data-cli="choice">trust</span> <span data-cli="choice">vfs</span> <span data-cli="choice">fixtures</span></span></span>) - all, versions, assets, backends, identity, local, stage, swap
+
+**Example**
+
+```sh
+tanit-cli test core updater
+```
+
+**Full example**
+
+```sh
+tanit-cli test core updater --suite 'all'
 ```
 
 ---
