@@ -2261,6 +2261,7 @@ Options:
 
 - `--provider` (<span data-cli="meta"><span data-cli="type">TEXT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Provider to query: local | llama | vlm | whisper | tanit | pixlwiz | openai | openrouter | replicate | <name from `llm info providers`>
 - `--no-cache` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Bypass the disk cache and force a live HTTP fetch (tanit / pixlwiz / openai / openrouter).
+- `--scope` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - OpenRouter media scope: image | vision | video. Empty lists the text catalog.
 
 **Example**
 
@@ -2271,7 +2272,7 @@ tanit-cli llm info models --provider <id>
 **Full example**
 
 ```sh
-tanit-cli llm info models --provider 'foo' --no-cache
+tanit-cli llm info models --provider 'foo' --no-cache --scope 'foo'
 ```
 
 ---
@@ -6964,7 +6965,7 @@ Options:
 - `-p,--prompt` (<span data-cli="meta"><span data-cli="type">TEXT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Generation prompt
 
 **Provider**
-- `--provider` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - AI provider (tanit, replicate); omit = from --preset / app Chat video_provider
+- `--provider` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - AI provider (tanit, replicate, openrouter); omit = from --preset / app Chat video_provider
 - `--model` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Model id (video-fast, video-deep, or a Replicate slug); omit = from --preset / app Chat video_model
 - `--preset` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Chat settings preset name or id; loads that preset's video_provider/video_model. explicit --provider/--model override
 - `--api-key` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - API key (optional; default from app provider settings)
@@ -9500,7 +9501,7 @@ Perform replayable computer-use actions: open apps, click, type, and send hotkey
 
 Options:
 
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 
 **Example**
@@ -9521,7 +9522,7 @@ Launch an app with optional args/cwd and place its first visible window.
 
 Options:
 
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 - `--exe` (<span data-cli="meta"><span data-cli="type">TEXT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Executable path or name.
 - `--args` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Raw command-line args passed after --exe.
@@ -9552,7 +9553,7 @@ Move the cursor to a screen coordinate. Use --api-width/--api-height for scaled 
 
 Options:
 
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 - `--x` (<span data-cli="meta"><span data-cli="type">INT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - X coordinate.
 - `--y` (<span data-cli="meta"><span data-cli="type">INT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Y coordinate.
@@ -9580,7 +9581,7 @@ Click a screen coordinate. Supports --button, --count, scaled API coords, and --
 Options:
 
 - `--virtual` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Do not move the physical cursor; post mouse messages.
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 - `--x` (<span data-cli="meta"><span data-cli="type">INT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Screen x coordinate.
 - `--y` (<span data-cli="meta"><span data-cli="type">INT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Screen y coordinate.
@@ -9609,7 +9610,7 @@ Type UTF-8 text via Unicode SendInput. Pass --pid/--hwnd/--title/--process to ac
 
 Options:
 
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 - `--text` (<span data-cli="meta"><span data-cli="type">TEXT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Text to type.
 - `--pid` (<span data-cli="meta"><span data-cli="type">INT</span></span>) - Activate this process id before typing.
@@ -9637,7 +9638,7 @@ Send a hotkey sequence such as ctrl+s, alt+f, or f5. Pass --pid/--hwnd/--title/-
 
 Options:
 
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 - `--keys` (<span data-cli="meta"><span data-cli="type">TEXT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Keys separated by +, comma, or spaces.
 - `--pid` (<span data-cli="meta"><span data-cli="type">INT</span></span>) - Activate this process id before sending the hotkey.
@@ -9665,7 +9666,7 @@ Press a single key, hold for --hold-ms, release. Use this when key DURATION matt
 
 Options:
 
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 - `--key` (<span data-cli="meta"><span data-cli="type">TEXT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Single key name (a-z, 0-9, f1..f12, enter, space, left, up, ...).
 - `--hold-ms` (<span data-cli="meta"><span data-cli="type">INT:INT in [0 - 30000]</span>, <span data-cli="default">default <span data-cli="value">50</span></span></span>) - How long to hold the key down (ms). FreePiano / similar apps treat this as note sustain.
@@ -9695,7 +9696,7 @@ Report cursor position and virtual-screen dimensions; optionally include scaled 
 
 Options:
 
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 - `--api-width` (<span data-cli="meta"><span data-cli="type">INT</span></span>) - Coordinate-space width from an LLM computer-use API.
 - `--api-height` (<span data-cli="meta"><span data-cli="type">INT</span></span>) - Coordinate-space height from an LLM computer-use API.
@@ -9721,7 +9722,7 @@ Run a JSON app-use action sequence in one process, with per-step delays and wait
 Options:
 
 - `--continue-on-error` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Continue running later steps after a step fails.
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 - `--file` (<span data-cli="meta"><span data-cli="type">TEXT</span>, <span data-cli="tag" data-variant="required">required</span></span>) - Batch JSON file: an array or {"steps":[...]} document.
 - `--default-delay-ms` (<span data-cli="meta"><span data-cli="type">INT:INT in [0 - 60000]</span>, <span data-cli="default">default <span data-cli="value">50</span></span></span>) - Default delay after each step (ms).
@@ -9747,7 +9748,7 @@ Close a window gracefully (WM_CLOSE) and wait until that window is gone. Require
 
 Options:
 
-- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay, target border, and pointer marker.
+- `--hud` (<span data-cli="meta"><span data-cli="tag" data-variant="flag">flag</span></span>) - Show the controlled-by overlay and target border.
 - `--hud-label` (<span data-cli="meta"><span data-cli="type">TEXT</span></span>) - Overlay label. Default: controlled by Tanit.
 - `--pid` (<span data-cli="meta"><span data-cli="type">INT</span></span>) - Target process id from open-app.
 - `--hwnd` (<span data-cli="meta"><span data-cli="type">INT</span></span>) - Target window handle (decimal).
@@ -12121,7 +12122,7 @@ tanit-cli mcp client codebase-memory-mcp ingest_traces --args '{}' --timeout-ms 
 | `custom.help-cli` | CLI-Manual | Files | `app:open` | Open CLI documentation locally | selection | `${TANIT_SHARED}/help/en/cli.md` |
 | `custom.help-xblox` | XBlox | Files | `app:open` | Open XBlox documentation locally | selection | `${TANIT_SHARED}/help/en/xblox.md` |
 | `custom.command-msakytc7-dd084` | Online Help | Files | `app:openurl` |  | selection | `https://tanit.polymech.info/user/cgo/pages/documentation` |
-| `custom.command-mujkxt3w-4af40` | Subtitles | Audio Converter | `cli:audio` | Create sub titles from Microphone - using local Whisper model | selection; mp3,wav,flac,m4a,aac,opus,wma,aiff,aif,oga,ogg,mid,midi->text | `record`<br>`--from-wav`<br>`${CURRENT_FILE}`<br>`--stt`<br>`--provider`<br>`whisper`<br>`--model`<br>`ggml-large-v3-turbo.bin`<br>`--subtitle-max-chars`<br>`42`<br>`--language`<br>`en`<br>`--subtitle-path`<br>`${SRC_DIR}/${SRC_NAME}.srt`<br>`--subtitle-format`<br>`srt`<br>`--hud` |
+| `custom.command-mujkxt3w-4af40` | Subtitles | Audio Converter | `cli:audio` | Create sub titles from Microphone - using local Whisper model | selection; explorer:audio; mp3,wav,flac,m4a,aac,opus,wma,aiff,aif,oga,ogg,mid,midi->text | `record`<br>`--from-wav`<br>`${CURRENT_FILE}`<br>`--stt`<br>`--provider`<br>`whisper`<br>`--model`<br>`ggml-large-v3-turbo.bin`<br>`--subtitle-max-chars`<br>`42`<br>`--language`<br>`en`<br>`--subtitle-path`<br>`${SRC_DIR}/${SRC_NAME}.srt`<br>`--subtitle-format`<br>`srt`<br>`--hud` |
 | `custom.tray` | Tray | Daemon | `cli:tray` |  | selection | `run`<br>`--json`<br>`--bind`<br>`0.0.0.0` |
 | `custom.command-mwgmwgqd-90902` | MCP | Daemon | `cli:mcp` |  | selection; json->json | `--json`<br>`--bind`<br>`0.0.0.0` |
 | `custom.command-pair` | Pair Phone | Daemon | `app:pair` |  | selection | `--json`<br>`--bind`<br>`0.0.0.0` |

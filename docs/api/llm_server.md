@@ -740,7 +740,7 @@ subscribe.
 | POST | `/v1/live/video` | `{ "video": "on"\|"off", "input"? }` |
 | POST | `/v1/live/frame` | `{ "image": "data:image/jpeg;base64,…" }` for `chrome:tab` |
 | GET | `/v1/live/status` | Session status |
-| GET | `/v1/live/events` | SSE `{ method, args }` (`liveReady`, `liveState`, `liveError`, `liveDone`) |
+| GET | `/v1/live/events` | SSE `{ method, args }` (`liveReady`, `liveState`, `liveUserTranscript`, `liveTranscriptDelta`, `liveResponseDone`, `liveError`, `liveDone`) |
 
 `start` returns `{ "ok": true }` and runs the same C++ GPT-Live session as
 `llm agent --live`. `video_input` is a camera name, `screen:N`,

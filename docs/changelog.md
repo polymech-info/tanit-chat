@@ -1,9 +1,12 @@
 # Changelog
 
+## 1.1.2 - 30-12
+
+- Tanit Desktop: Audio Player / Recorder | Mesh: Remote Streaming
+
 ## 1.1.10 - 28-12
 
 - Tanit Desktop: LLM Server: OpenAI client compat | Updater | User Defaults: Skill Removal
-
 
 ## 1.1.9 - 22-16
 
